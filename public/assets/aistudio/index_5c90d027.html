@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Catur</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="splash" class="splash">
+    <div class="splash-card">
+      <div class="splash-title">Game Catur</div>
+      <div class="splash-sub">Catur vs Bot • Papan Kustom • Offline</div>
+    </div>
+  </div>
+
+  <div id="scrim" class="scrim"></div>
+
+  <aside id="drawer" class="drawer" aria-label="Menu & Pengaturan">
+    <div class="drawer-head">
+      <strong id="drawerTitle">Menu &amp; Pengaturan</strong>
+      <button id="closeDrawerBtn" type="button" class="btn-ghost">Tutup</button>
+    </div>
+
+    <div class="drawer-section">
+      <div id="drawerNavLabel" class="drawer-label">Halaman Fitur</div>
+      <div class="row-gap">
+        <button id="drawerGoGame" type="button" class="btn-chip active">Game Catur</button>
+        <button id="drawerGoRules" type="button" class="btn-chip">Aturan &amp; Cara Main</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div id="boardThemeDrawerLabel" class="drawer-label">Tema Papan Catur</div>
+      <div class="row-gap">
+        <button type="button" class="btn-chip active" data-board-theme="slate">Slate</button>
+        <button type="button" class="btn-chip" data-board-theme="wood">Kayu</button>
+        <button type="button" class="btn-chip" data-board-theme="emerald">Zamrud</button>
+        <button type="button" class="btn-chip" data-board-theme="ice">Es</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div id="langLabel" class="drawer-label">Bahasa / Language</div>
+      <div class="row-gap">
+        <button id="langIdBtn" type="button" class="btn-chip active">ID</button>
+        <button id="langEnBtn" type="button" class="btn-chip">EN</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div id="themeLabel" class="drawer-label">Tema Tampilan</div>
+      <div class="row-gap">
+        <button id="themeDarkBtn" type="button" class="btn-chip active">Mode Gelap</button>
+        <button id="themeLightBtn" type="button" class="btn-chip">Mode Terang</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div id="soundLabel" class="drawer-label">Suara Efek</div>
+      <div class="row-gap">
+        <button id="silentBtn" type="button" class="btn-chip">Suara: Aktif</button>
+        <button id="testToneBtn" type="button" class="btn-chip">Tes Nada</button>
+      </div>
+      <label class="drawer-field">
+        <span id="toneLabel">Nada</span>
+        <select id="toneSelect">
+          <option value="siren">Sirine Naik-Turun</option>
+          <option value="chime">Bel Lembut</option>
+          <option value="pulse">Bip Cepat</option>
+        </select>
+      </label>
+      <label class="drawer-field">
+        <span id="volumeLabel">Volume: <strong id="volumeVal">70%</strong></span>
+        <input id="volumeRange" type="range" min="0" max="100" value="70" />
+      </label>
+      <div id="testDesc" class="muted-small">Uji suara efek</div>
+    </div>
+
+    <div class="drawer-section">
+      <div id="sessionLabel" class="drawer-label">Info Sesi</div>
+      <div id="drawerSummary" class="muted-small">Game Catur (Santai) • Menang: 0 • 70%</div>
+      <div class="muted-small">Mode: 100% Offline (Bot Lokal)</div>
+    </div>
+
+    <div class="drawer-foot">
+      <span id="drawerDevRole" class="muted-small">BUILT BY • DEV</span>
+    </div>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menuBtn" type="button" class="btn-icon" aria-label="Buka menu">☰</button>
+        <div>
+          <div id="horizonKicker" class="kicker">Catur vs Bot • Papan Kustom</div>
+          <h1 id="appTitle">Game Catur</h1>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="badge"><span class="dot"></span><span id="badgeText">Offline Ready</span></span>
+        <button id="quickThemeBtn" type="button" class="btn-chip">Tema: Gelap</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Navigasi">
+      <button id="tabGameBtn" type="button" class="tab-btn active">Game Catur</button>
+      <button id="tabRulesBtn" type="button" class="tab-btn">Aturan &amp; Cara Main</button>
+    </nav>
+
+    <main class="main-grid">
+      <section id="pageGame" class="page active">
+        <div class="card">
+          <p id="gameGuide" class="guide">
+            <strong>Game Catur:</strong> Pilih mode bot <strong>Santai</strong> atau <strong>Cepat</strong>, ganti tema papan, lalu mainkan bidak Putih melawan Bot.
+          </p>
+
+          <div class="toolbar">
+            <div class="level-group">
+              <span id="chessLevelLabel" class="muted-small">Mode Bot</span>
+              <button id="chessLevelMedium" type="button" class="btn-chip active">Santai</button>
+              <button id="chessLevelPro" type="button" class="btn-chip">Cepat</button>
+            </div>
+            <div class="row-gap">
+              <button id="chessUndoBtn" type="button" class="btn-ghost">Undo</button>
+              <button id="chessResetBtn" type="button" class="btn-primary">Main Ulang</button>
+            </div>
+          </div>
+
+          <div class="board-skin-bar">
+            <span id="boardSkinLabel" class="muted-small">Papan</span>
+            <div class="row-gap">
+              <button type="button" class="btn-chip active" data-board-theme="slate">Slate</button>
+              <button type="button" class="btn-chip" data-board-theme="wood">Kayu</button>
+              <button type="button" class="btn-chip" data-board-theme="emerald">Zamrud</button>
+              <button type="button" class="btn-chip" data-board-theme="ice">Es</button>
+            </div>
+          </div>
+
+          <div class="chess-wrap">
+            <div id="chessBoard" class="chess-board board-slate" role="grid" aria-label="Papan Catur"></div>
+
+            <div id="chessPromoBox" class="promo-box" hidden>
+              <div id="chessPromoTitle" class="muted-small">Pilih promosi bidak:</div>
+              <div class="row-gap">
+                <button type="button" class="btn-chip" data-promo="Q">♕</button>
+                <button type="button" class="btn-chip" data-promo="R">♖</button>
+                <button type="button" class="btn-chip" data-promo="B">♗</button>
+                <button type="button" class="btn-chip" data-promo="N">♘</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span id="chessStatusLabel" class="muted-small">Status</span>
+              <strong id="chessStatus">Giliran kamu (Putih).</strong>
+            </div>
+            <div class="stat-box">
+              <span id="chessBestLabel" class="muted-small">Menang vs Bot</span>
+              <strong id="chessWinsVal">0</strong>
+            </div>
+            <div class="stat-box">
+              <span id="chessMovesLabel" class="muted-small">Langkah</span>
+              <strong id="chessMoves">-</strong>
+            </div>
+          </div>
+          <div id="horizonInfo" class="muted-small">Mode: Game Catur vs Bot (Offline)</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <strong id="logTitleLabel">Riwayat Main</strong>
+            <button id="clearLogBtn" type="button" class="btn-ghost">Hapus</button>
+          </div>
+          <ul id="logList" class="log-list">
+            <li id="logEmptyText" class="log-muted">Belum ada hasil pertandingan catur.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="pageRules" class="page">
+        <div class="card">
+          <h2 id="rulesTitle" class="section-title">Aturan &amp; Cara Main</h2>
+          <p id="rulesIntro" class="guide">
+            Kamu bermain sebagai <strong>Putih</strong> melawan <strong>Bot (Hitam)</strong> secara 100% offline.
+          </p>
+
+          <div class="rules-block">
+            <h3 id="howToPlayTitle">Cara Main</h3>
+            <ol id="howToPlayList" class="rules-list">
+              <li>Ketuk bidak Putih untuk melihat kotak tujuan (hijau = jalan, merah = makan).</li>
+              <li>Ketuk kotak tujuan untuk melangkah. Bot akan membalas otomatis.</li>
+              <li>Gunakan <strong>Undo</strong> untuk menarik 1 giliran penuh, atau <strong>Main Ulang</strong> untuk reset papan.</li>
+              <li>Ganti tema papan (<strong>Slate</strong>, <strong>Kayu</strong>, <strong>Zamrud</strong>, <strong>Es</strong>) kapan saja dari bar papan atau menu ☰.</li>
+            </ol>
+          </div>
+
+          <div class="rules-block">
+            <h3 id="coreRulesTitle">Aturan Utama</h3>
+            <ul id="coreRulesList" class="rules-list">
+              <li><strong>Pion:</strong> Maju 1 petak (2 petak dari posisi awal), makan menyilang, dan bisa promosi saat sampai baris terakhir.</li>
+              <li><strong>Benteng &amp; Gajah:</strong> Lurus (horizontal/vertikal) untuk Benteng, diagonal untuk Gajah.</li>
+              <li><strong>Kuda:</strong> Melompat berbentuk L dan bisa melewati bidak lain.</li>
+              <li><strong>Menteri:</strong> Gabungan lurus dan diagonal.</li>
+              <li><strong>Raja &amp; Rokade:</strong> Jalan 1 petak ke segala arah; rokade tersedia jika Raja &amp; Benteng belum bergerak dan jalur aman.</li>
+              <li><strong>Skak, Skakmat &amp; Remis:</strong> Lindungi Raja saat skak. Permainan selesai saat skakmat atau tidak ada langkah legal (stalemate).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="footerDevRole" class="muted-small">BUILT BY • DEV</span>
+      <small class="copyright">© copyright Epal</small>
+    </footer>
+  </div>
+
+  <script src="app-chess.js"></script>
+</body>
+</html>
